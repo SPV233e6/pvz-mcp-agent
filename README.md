@@ -55,7 +55,7 @@ npm.cmd ci --ignore-scripts
 # 使用上面的推荐摆放位置：
 .\Agent.cmd configure
 .\Agent.cmd doctor
-# 手动打开配置对应的 PlantsVsZombies.exe，进入主菜单后：
+# 打开配置对应的 PlantsVsZombies.exe，点击标题画面的开始按钮进入主菜单（scene=1）：
 .\Agent.cmd tools
 .\Agent.cmd call pvz_status
 ```
@@ -65,6 +65,14 @@ npm.cmd ci --ignore-scripts
 ## 交给 Agent 使用
 
 先让 Agent 阅读 [AGENT_GUIDE.md](AGENT_GUIDE.md) 和 [Skill 入口](skills/pvz-mcp-playbook/SKILL.md)。支持 Skill 发现的客户端可将整个 `skills/pvz-mcp-playbook` 复制到其技能目录；Codex 通常为 `~/.codex/skills/`。Skill 位置不影响控制器的游戏路径配置。
+
+在未安装过此 Skill 的机器上，可从仓库根目录执行以下 PowerShell 命令。新开 Agent 会话后用 `$pvz-mcp-playbook` 调用；也可以让 Agent 直接读取仓库中的 SKILL.md。
+
+```powershell
+$skillRoot = if ($env:CODEX_HOME) { Join-Path $env:CODEX_HOME 'skills' } else { Join-Path $HOME '.codex/skills' }
+New-Item -ItemType Directory -Force $skillRoot | Out-Null
+Copy-Item -LiteralPath '.\skills\pvz-mcp-playbook' -Destination $skillRoot -Recurse
+```
 
 可直接交给 Agent：
 

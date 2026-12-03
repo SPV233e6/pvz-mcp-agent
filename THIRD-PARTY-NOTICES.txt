@@ -7,7 +7,7 @@ Offline Windows packages bundle Python 3.8 and Node.js 24 from the local build
 environment. Their full licenses are under runtime/python/LICENSE.txt and
 runtime/node/LICENSE. Tcl/Tk notices remain under runtime/python/tcl.
 
-MCP TypeScript SDK 2.3.1: Apache-2.0; Zod 4.4.3: MIT.
+MCP TypeScript SDK 2.3.1: Apache-2.0; Zod 4.6.7: MIT.
 The exact dependency versions and declared licenses are recorded in
 dependency-versions.json. Every bundled module retains its own license files.
 Project code: GPL-3.0-only, Copyright (c) 2026 ZhangAo1999; see LICENSE and NOTICE.

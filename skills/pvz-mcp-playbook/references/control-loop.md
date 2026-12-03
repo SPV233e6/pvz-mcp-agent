@@ -4,7 +4,9 @@
 
 先读控制包 AGENT_GUIDE。`doctor` 检查文件与运行时，不要求游戏已打开；`tools` 返回实际 22 个工具；`pvz_status` 要求唯一匹配的运行中进程。无进程时 BACKEND_EXITED 加日志中的 “Open exactly one game matching PVZ_GAME_PATH” 表示启动/路径问题，不是应该重复发送的棋盘动作。
 
-Native scene：1 主菜单，2 选卡，3 对局；4 可能是原生 game-over 对话合成场景，5/7/8 等过关边界由控制器 `prepare()` 处理。不要只凭场景数或进程退出断言胜利。状态中的 `pause_dialog`、`game_over_dialog`、`modal_count`、`chooser_ready` 同样重要。
+先看游戏的 `scene` 值：1 是主菜单，2 是选卡，3 是对局。遇到原生失败弹窗时，后端可能把场景标为 4。场景 5、7、8 等关卡切换由控制器的 `prepare()` 处理。
+
+判断胜负时，还要查看 `pause_dialog`、`game_over_dialog`、`modal_count` 和 `chooser_ready`。单凭场景编号或进程退出无法确认胜利。
 
 基本循环：status → pause（有活动棋盘时）→ get_state → 选动作 → can_place/原生输入 → advance → 使用返回的暂停快照。普通操作示意：
 
@@ -43,6 +45,13 @@ s = pvz_advance(duration_ms=250,expected_board_epoch=epoch)
 
 恢复用 `Agent.cmd play --resume`；读取当前棋盘而不是从日志重建实体地址。`--mode N` 在主菜单启动该模式，已有同模式棋盘则继续；其他模式的棋盘报错保留。`--retry` 明确放弃当前棋盘。`--inspect-start` 会启动/选卡后暂停，不是只读检查。
 
-不带 --mode 会按原生完成进度选择未完成模式；一个已完成档会直接退出。退出0也可能是 shop_checkpoint 或 last_stand_setup_ready，必须检查最后事件。退出2是需要处理的流程，退出3是失败；RuntimeError 是工具问题，先查 stderr。
+不传 `--mode` 时，控制器根据存档记录选择尚未完成的模式。若有限关卡已全部完成，就直接退出。
+
+| 退出结果 | 接下来做什么 |
+| --- | --- |
+| 0 | 读取最后一条事件。除通关外，也可能是等待商店操作（`shop_checkpoint`）或布阵完成、等待点击开始或继续（`last_stand_setup_ready`）。 |
+| 2 | 查看当前场景，处理等待接手的流程。 |
+| 3 | 本局失败，先复盘再重试。 |
+| `RuntimeError` | 先检查标准错误输出（`stderr`），诊断工具异常。 |
 
 模式31的 Start/Continue 原生 UI 仍需 agent 点击，最多5轮；setup_ready 是交接点，不是胜利。商店不由通用 autoplay 自动购买；用户授权后按余额与下一关需要购买，记录价格及余额变化。

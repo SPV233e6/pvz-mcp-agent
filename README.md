@@ -1,6 +1,6 @@
 # PvZ MCP Agent
 
-基于 [ZhangAo1999/pvz-mcp](https://github.com/ZhangAo1999/pvz-mcp) 的 Windows 中文 GOTY 原生 MCP 控制与实战优化版。包含自动游玩控制器、失败复盘、性能优化，以及可直接交给其他 Agent 使用的 Skill。
+这个项目让 Agent 通过 MCP 玩 Windows 中文年度版（GOTY）《植物大战僵尸》。控制器可以读取棋盘、选卡、种植并推进对局；配套 Skill 记录了各关的布阵、失败原因和调整方法，供下一个 Agent 接手。项目基于 [ZhangAo1999/pvz-mcp](https://github.com/ZhangAo1999/pvz-mcp)，包含针对该游戏版本的控制与性能优化。
 
 **游戏本体不提交到本仓库，由网盘单独提供。** Git 中只保留当前控制源码、依赖清单、必要测试、说明文档和学习成果；不包含游戏资源、存档、安装器、运行时二进制或历史运行日志。
 
@@ -28,7 +28,12 @@ D:\Games\
       └─ reanim\
 ```
 
-`pvz-game-runtime` 与 `pvz-mcp-agent` 是同级目录，**不把游戏复制进源码仓库**。若 ZIP 已包含 `PlantsVsZombies-GOTY` 顶层目录，将它解压到 `pvz-game-runtime` 即可；若直接解出 EXE 和资源，则将这些文件放入 `pvz-game-runtime\PlantsVsZombies-GOTY`。保留全部资源，避免额外套一层同名目录。
+采用上图的默认布局时，请把 `pvz-game-runtime` 放在源码仓库旁边。解压时先看压缩包的第一层：
+
+- 如果已经有 `PlantsVsZombies-GOTY` 文件夹，把整个文件夹解压到 `pvz-game-runtime`。
+- 如果直接看到 `PlantsVsZombies.exe` 和资源文件，先创建 `pvz-game-runtime\PlantsVsZombies-GOTY`，再把全部文件解压到里面。
+
+最后对照上图检查 EXE 的位置，尤其注意是否多套了一层同名文件夹。
 
 默认配置会查找上图中的 EXE。游戏也可以放在其他位置，只需配置真实 EXE 路径：
 
@@ -89,7 +94,9 @@ Copy-Item -LiteralPath '.\skills\pvz-mcp-playbook' -Destination $skillRoot -Recu
 .\Agent.cmd play --mode 35 --resume --speed 3
 ```
 
-只运行一个决策者。MCP 通常无需占用鼠标；商店和未覆盖菜单可由 Agent 临时使用 UI automation。`--retry` 会放弃当前棋盘；`--inspect-start` 会启动/选卡，不是只读检查。`normal_play.py` 是 CLI，不能通过 import 查阅函数。
+同一时间只让一个 Agent 或脚本操作游戏。MCP 可以在后台控制大多数对局；进入商店或遇到尚未支持的菜单时，可临时使用桌面 UI 自动化。
+
+使用 `--retry` 会放弃当前棋盘，使用 `--inspect-start` 会启动关卡并选卡。查阅策略函数时直接打开 `normal_play.py` 阅读源码：它是命令行程序，导入模块就会执行。
 
 ## 已积累的成果与边界
 

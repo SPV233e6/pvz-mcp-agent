@@ -2,7 +2,7 @@
 
 把整个 pvz-mcp-playbook 放入当前 Agent 的 skills 目录，或先读取 SKILL.md。Codex 默认技能目录通常为 ~/.codex/skills。技能本身不带游戏或 Node/Python 依赖。
 
-实际控制时，先读 pvz-mcp-agent 根 README 与 AGENT_GUIDE.md，安装 Node/Python 与 npm ci 依赖。游戏本体由根 README 的百度网盘单独提供，不在 Git 中；按其中同级 pvz-game-runtime 布局放置，或 configure 指定实际 EXE。技能安装目录无需与仓库相邻。
+先按控制器仓库根目录的 `README.md` 和 `AGENT_GUIDE.md` 准备 Node.js、Python，并运行 `npm ci`。游戏本体单独从 README 的百度网盘链接下载。可放在仓库旁边的 `pvz-game-runtime` 目录，也可用 `configure` 指定 EXE 的实际路径。Skill 安装在 Agent 的技能目录即可。
 
 可复制给新 Agent：
 

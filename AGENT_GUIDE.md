@@ -16,7 +16,11 @@
 .\Agent.cmd call pvz_status
 ```
 
-configure 只写本仓库 config.local.json 与标准 stdio MCP 配置 mcp-config.json，不自动改客户端。doctor 不启动游戏。tools 返回 22 个实际工具，无需游戏运行。status 才开始附加进程读取状态。`PVZ_GAME_PATH` 或 `--game` 可覆盖本地路径；相对配置路径以本仓库根为基准，不以 shell cwd 为基准。PID 默认 auto，不复制历史 PID。
+`configure` 在仓库根目录生成两个文件：控制器读取 `config.local.json`，MCP 客户端使用 `mcp-config.json`。你需要自行把后者合并到客户端配置。
+
+先运行 `doctor` 检查本地环境，再用 `tools` 列出 22 个工具。这两步都可以在游戏关闭时完成。打开游戏后，调用 `pvz_status` 读取进程状态。
+
+游戏路径可用 `PVZ_GAME_PATH` 或 `--game` 覆盖。配置文件中的相对游戏路径以仓库根目录为基准。PID 默认设为 `auto`，让控制器匹配当前进程；旧日志里的 PID 不可复用。
 
 运行时：优先 PVZ_NODE/PVZ_PYTHON 显式 EXE；否则使用可选 runtime/ 下二进制；否则使用 PATH 中 Node 和启动 CLI 的当前 Python。configure 生成的 MCP 配置保存当前 Python 路径，移动仓库或更换 Python 后重新 configure。直接运行 `node launch-mcp.mjs` 时，Python 默认从 PATH 解析；可设置 PVZ_PYTHON。
 
@@ -24,7 +28,11 @@ configure 只写本仓库 config.local.json 与标准 stdio MCP 配置 mcp-confi
 
 ## 决策循环
 
-只有一个 Agent/driver 写同一游戏。先 pause，再 get_state，以全新 board_epoch 和实体 ID 发动作。can_place 不校验钱包，额外检查 `base_cost <= sun.stored`。卡槽/行/列从 1 开始。advance 的 duration_ms 是游戏时间，返回暂停快照；无 mutation 时可以复用该快照。
+同一时间只让一个 Agent 或控制脚本操作棋盘。先用 `pause` 暂停，再用 `get_state` 读取状态。后续动作使用这一次返回的 `board_epoch` 和实体 ID。
+
+种植前检查两件事：`can_place` 是否允许种在目标格，以及阳光是否够用（`base_cost <= sun.stored`）。卡槽、行和列都从 1 开始编号。
+
+用 `advance` 推进对局时，`duration_ms` 表示游戏内的毫秒数。推进结束后棋盘会再次暂停。如果期间没有动作改变状态，直接使用返回的快照即可。
 
 不要将旧 PID、board_epoch、卡槽版本、实体 ID 或 bridge-session 收据用于新进程。传送带每用一张卡就重新读取 cards_revision。`pvz_resume` 不接收 expected_board_epoch，实际 schema 以 tools/list 与 docs/mcp-tools.json 为准。JSON 参数推荐 UTF-8 文件：
 
@@ -66,7 +74,9 @@ configure 只写本仓库 config.local.json 与标准 stdio MCP 配置 mcp-confi
 .\Agent.cmd verify-progress --save-file 'C:\ProgramData\PopCap Games\PlantsVsZombies\userdata\user1.dat'
 ```
 
-先确认当前用户名对应 userN.dat。比较 v12 profile 的100项记录与内存；Adventure 看 playthrough，mini16..35共20，有限 puzzle51..59/61..69共18，survival1..5目标5、6..10目标10。已有完成档只证明进度，不证明新 Agent 打赢。早期20冒险关用过旧快速完成脚本，无尽未解决，不扩大战果。历史摘要见 docs/historical-completion.json，原始大日志留在本地交付包，不在 Git。
+核验存档前，先确认当前游戏内用户名对应的具体存档文件（`userN.dat`）。核验工具会比对磁盘上 v12 格式存档（profile）的 100 项模式记录与游戏内存中的实时数据：冒险模式（Adventure）查看周目数（`playthrough`），迷你游戏（mini，mode 16..35）共 20 关，有限益智模式（puzzle，mode 51..59 与 61..69）共 18 关，有限生存模式中普通难度（survival 1..5）目标为 5 旗、困难难度（survival 6..10）目标为 10 旗。需注意，已有通关存档仅能证明历史进度已达成，不能作为新接入 Agent 亲手打赢的证据。
+
+且早期冒险模式前 20 关曾使用旧快速完成脚本推进，无尽模式也尚未攻克，汇报成果时切勿夸大验证范围。历史完成摘要保存在 `docs/historical-completion.json`，完整原始大日志仅留在维护者本地交付包中，不提交至 Git 仓库。
 
 ## 维护
 

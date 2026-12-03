@@ -1,0 +1,7 @@
+{
+  "priority": "adventure",
+  "resume_adventure": true,
+  "endless_after_izombie": false,
+  "boss_replay_after_survival_day_pending": false,
+  "boss_replay_in_progress": false
+}

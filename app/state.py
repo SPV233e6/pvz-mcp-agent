@@ -50,6 +50,11 @@ _NAMES = {
     kind: {entry["type"]: entry for entry in _DEFINITIONS[kind]}
     for kind in ("plants", "zombies", "projectiles")
 }
+# Native Plant::GetCost special seed entries, for I, Zombie and aquarium.
+for _kind,_name_value,_cost in zip(range(58,75),
+    ('SNORKEL_ZOMBIE','AQUARIUM_TROPHY','ZOMBIE_NORMAL','ZOMBIE_CONE','ZOMBIE_POLE','ZOMBIE_BUCKET','ZOMBIE_LADDER','ZOMBIE_DIGGER','ZOMBIE_BUNGEE','ZOMBIE_FOOTBALL','ZOMBIE_BALLOON','ZOMBIE_SCREEN_DOOR','ZOMBONI','ZOMBIE_POGO','ZOMBIE_DANCER','ZOMBIE_GARGANTUAR','ZOMBIE_IMP'),
+    (100,1000,50,75,75,125,150,125,125,175,150,100,175,200,350,300,50)):
+    _NAMES['plants'][_kind]=dict(name=_name_value,base_cost=_cost)
 _POOLS = {
     # Board pool offset, slot size, complete handle offset, removed byte offset.
     "zombies": (0xA8, 0x168, 0x164, 0xEC),
@@ -59,9 +64,11 @@ _POOLS = {
     "mowers": (0x118, 0x48, 0x44, 0x30),
     # Board::IterateGridItems (0x4286e0) and Board::GetGridItemAt (0x414c10).
     "graves": (0x134, 0xEC, 0xE8, 0x20),
+    "grid_items": (0x134, 0xEC, 0xE8, 0x20),
 }
 _SUN_VALUES = {4: 25, 5: 15, 6: 50}
 _COIN_NAMES = {1: "SILVER_COIN", 2: "GOLD_COIN", 3: "DIAMOND", 4: "SUN", 5: "SMALL_SUN", 6: "LARGE_SUN",7:'FINAL_SEED_PACKET',9:'SHOVEL',15:'ZOMBIE_NOTE',18:'AWARD_MONEY_BAG',20:'AWARD_BAG_DIAMOND'}
+_COIN_NAMES.update({8:'TROPHY',10:'ALMANAC',11:'CAR_KEYS',12:'VASE',13:'WATERING_CAN',14:'TACO',16:'USABLE_SEED_PACKET',17:'PRESENT_PLANT',19:'AWARD_PRESENT',21:'SILVER_SUNFLOWER',22:'GOLD_SUNFLOWER',23:'CHOCOLATE',24:'AWARD_CHOCOLATE',25:'PRESENT_MINIGAMES',26:'PRESENT_PUZZLE',27:'PRESENT_SURVIVAL'})
 
 
 def _pointer(value, size=1, label="pointer"):
@@ -139,20 +146,24 @@ def _enumerate_pool(mem, board_data, kind, epoch):
             item.update(type=type_id, name=_name(kind, type_id), row=_i(data, 0x1C) + 1,
                         col=_i(data, 0x28) + 1, x=_i(data, 8), y=_i(data, 0xC),
                         hp=_i(data, 0x40), max_hp=_i(data, 0x44),
-                        state=_i(data, 0x3C), sleeping=bool(data[0x143]),
+                        state=_i(data, 0x3C), squished=bool(data[0x142]), sleeping=bool(data[0x143]),
                         attack_countdown=_i(data, 0x58))
         elif kind == "zombies":
             type_id = _i(data, 0x24)
             item.update(type=type_id, name=_name(kind, type_id), row=_i(data, 0x1C) + 1,
-                        x=_f(data, 0x2C), y=_f(data, 0x30), phase=_i(data, 0x28),
+                        x=_f(data, 0x2C), y=_f(data, 0x30), vx=_f(data,0x34), phase=_i(data, 0x28),
                         hp=_i(data, 0xC8), max_hp=_i(data, 0xCC),
                         helmet_type=_i(data, 0xC4), helmet_hp=_i(data, 0xD0),
                         helmet_max_hp=_i(data, 0xD4), shield_type=_i(data, 0xD8),
                         shield_hp=_i(data, 0xDC), shield_max_hp=_i(data, 0xE0),
                         extra_hp_raw=_i(data, 0xE4), extra_max_hp_raw=_i(data, 0xE8),
-                        has_head=bool(data[0xBA]), eating=bool(data[0x51]),
+                        has_head=bool(data[0xBA]), hypnotized=bool(data[0xB8]), eating=bool(data[0x51]),
                         chill_countdown=_i(data, 0xAC), butter_countdown=_i(data, 0xB0),
                         freeze_countdown=_i(data, 0xB4), age_updates=_i(data, 0x60))
+            if type_id==25:
+                item.update(boss_mode=_i(data,0x12C), target_row=_i(data,0x130)+1,
+                            ball_active=bool(_u(data,0x140)), ball_row=_i(data,0x148)+1,
+                            ball_is_fire=bool(data[0x14C]))
         elif kind == "projectiles":
             type_id = _i(data, 0x5C)
             item.update(type=type_id, name=_name(kind, type_id), row=_i(data, 0x1C) + 1,
@@ -165,6 +176,8 @@ def _enumerate_pool(mem, board_data, kind, epoch):
             item.update(type=type_id, name=_COIN_NAMES.get(type_id, "COIN_{}".format(type_id)),
                         x=_f(data, 0x24), y=_f(data, 0x28), state=_i(data, 0x3C),
                         collecting=bool(data[0x50]), sun_value=_SUN_VALUES.get(type_id, 0))
+            if type_id==16:
+                item.update(seed_type=_i(data,0x68),seed_name=_name('plants',_i(data,0x68)))
         elif kind == "mowers":
             item.update(row=_i(data, 0x14) + 1, x=_f(data, 8), y=_f(data, 0xC),
                         state=_i(data, 0x2C), type=_i(data, 0x34))
@@ -173,6 +186,13 @@ def _enumerate_pool(mem, board_data, kind, epoch):
             if not (1 <= row <= 6 and 1 <= col <= 9):
                 raise StateError("Gravestone grid coordinates are outside the lawn")
             item.update(row=row, col=col, required_plant_type=11, required_plant_name="GRAVE_BUSTER")
+        elif kind == 'grid_items':
+            type_id=_i(data,8)
+            item.update(type=type_id,row=_i(data,0x14)+1,col=_i(data,0x10)+1,
+                        state=_i(data,0xc),x=_f(data,0x24),y=_f(data,0x28))
+            if type_id==7:
+                item.update(seed_type=_i(data,0x40),zombie_type=_i(data,0x3c),
+                            vase_type=_i(data,0x44),sun_count=_i(data,0x50))
         result.append(item)
     if occupied != allocated:
         raise StateError("{} pool changed or has inconsistent occupied count ({} != {})".format(kind, occupied, allocated))
@@ -259,7 +279,7 @@ def snapshot(mem, board, epoch, conveyor=False):
         "terrain": "Six native row slots are exposed, including unused rows. playable_rows is the nominal lawn height (pool/fog six, others five). Graves allow Grave Buster (type 11) only, and Grave Buster requires a grave. Other terrain and individual placement restrictions still use native rules.",
         "cards": "ready is the card's native ready flag, not a guarantee of legal planting or sufficient sun. base_cost excludes mode-specific upgrade surcharges.",
         "health": "Body, helmet and shield health remain separate. extra_hp_raw semantics are only partially established.",
-        "omitted": ["grid items other than graves", "effects/animations", "full wave schedule", "authoritative win/loss reason", "replay"],
+        "omitted": ["effects/animations", "full wave schedule", "authoritative win/loss reason", "replay"],
         "layout_source": _DEFINITIONS["provenance"]["target_sha256"]}
     if conveyor:
         filter_conveyor_cards(result)

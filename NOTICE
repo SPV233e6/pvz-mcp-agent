@@ -1,6 +1,10 @@
 PvZ MCP
 Copyright (c) 2026 ZhangAo1999
 Original project: https://github.com/ZhangAo1999/pvz-mcp
+Modified distribution: https://github.com/SPV233e6/pvz-mcp-agent
+Changes (2026-12-03): Chinese GOTY native adapter, state/tool fixes,
+autoplay strategies and failure review, portable CLI, and agent playbook.
+The source checkout uses installed Node/Python; bundled runtimes are optional.
 SPDX-License-Identifier: GPL-3.0-only
 
 This project is licensed under GNU GPL version 3 only; see LICENSE.

@@ -1,0 +1,58 @@
+{
+  "zod": {
+    "version": "4.4.3",
+    "license": "MIT"
+  },
+  "@modelcontextprotocol/client": {
+    "version": "2.3.1",
+    "license": "Apache-2.0"
+  },
+  "@modelcontextprotocol/core": {
+    "version": "2.3.1",
+    "license": "Apache-2.0"
+  },
+  "pkce-challenge": {
+    "version": "5.0.1",
+    "license": "MIT"
+  },
+  "jose": {
+    "version": "6.2.12",
+    "license": "MIT"
+  },
+  "eventsource-parser": {
+    "version": "3.1.1",
+    "license": "MIT"
+  },
+  "eventsource": {
+    "version": "3.0.7",
+    "license": "MIT"
+  },
+  "cross-spawn": {
+    "version": "7.0.6",
+    "license": "MIT"
+  },
+  "which": {
+    "version": "2.0.2",
+    "license": "ISC"
+  },
+  "isexe": {
+    "version": "2.0.0",
+    "license": "ISC"
+  },
+  "shebang-command": {
+    "version": "2.0.0",
+    "license": "MIT"
+  },
+  "shebang-regex": {
+    "version": "3.0.0",
+    "license": "MIT"
+  },
+  "path-key": {
+    "version": "3.1.1",
+    "license": "MIT"
+  },
+  "@modelcontextprotocol/server": {
+    "version": "2.3.1",
+    "license": "Apache-2.0"
+  }
+}

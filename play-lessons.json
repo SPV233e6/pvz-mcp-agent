@@ -1,0 +1,1395 @@
+{
+  "version": 1,
+  "levels": {
+    "0:39": {
+      "lesson": "水路前期火力不足。带海蘑菇，前排免费输出，后排留给大喷菇和高坚果。",
+      "deck": [
+        9,
+        8,
+        10,
+        24,
+        23,
+        16,
+        27,
+        2
+      ],
+      "verified_win": true
+    },
+    "0:40": {
+      "lesson": "最后一波气球突破。三叶草保留到气球出现，仙人掌按气球所在行补齐。",
+      "verified_win": true
+    },
+    "0:44": {
+      "lesson": "普通坚果挡不住跳跳。改带高坚果，主动提前布满各行；快速僵尸出现时缩短观察间隔。",
+      "deck": [
+        1,
+        32,
+        34,
+        33,
+        23,
+        2,
+        17,
+        20
+      ],
+      "verified_win": true
+    },
+    "0:48": {
+      "lesson": "被巨人压扁的植物仍有短暂残留，不能视为可铲除的活植物；屋顶炸弹必须选择有完好花盆的位置。",
+      "deck": [
+        1,
+        32,
+        34,
+        33,
+        37,
+        23,
+        2,
+        17
+      ],
+      "verified_win": true
+    },
+    "0:49": {
+      "lesson": "前期等待300阳光的西瓜导致第二个投手成型过慢。先沿用5-8验证过的卷心菜加玉米组合；补保护伞前先检查花盆。 窝瓜优先处理巨人；普通僵尸已被双投手和坚果控制时保留爆炸植物。",
+      "deck": [
+        1,
+        32,
+        34,
+        33,
+        37,
+        23,
+        2,
+        17
+      ],
+      "verified_win": true,
+      "verified_at": "2026-12-02T14:28:32"
+    },
+    "0:50": {
+      "lesson": "首次最终战僵王剩2240血，跳跳从第4行突破。此前辣椒优先行选择不按危险程度，且传送带每次推进1000毫秒游戏时间，对快速敌人的反应仍过慢。改为优先无清场车且最靠左的快速僵尸，提前550像素警戒，快速单位或冰火球在场时250毫秒检查；辣椒只用于防守与冰球，冰菇支援防守或延长头部暴露。",
+      "verified_win": true,
+      "boss_hp_at_failure": 2240,
+      "breached_row": 4,
+      "verified_at": "2026-12-02T14:46:17"
+    },
+    "17:0": {
+      "lesson": "第18波失败，报纸僵尸从第3行突破；前期按人数投掷消耗了四行清场车。报纸破盾后会快速冲刺，不能只按数量或距离排序。按实际横向速度估计到屋时间，优先截杀；排除死亡动画；爆炸坚果优先重甲和相邻成群目标。 拾金币后也必须按危险程度缩短等待，避免报纸暴走时空等。",
+      "verified_win": true,
+      "verified_at": "2026-12-02T15:03:30"
+    },
+    "18:0": {
+      "lesson": "第一次第7波失败，全场0植物。分支只拉杆而未使用中奖的coin16免费植物卡。新增独立奖品种植逻辑：优先无火力且有敌人的行，向日葵后排，坚果前排；接近2000阳光且各行有火力时停止额外抽取。",
+      "verified_win": true,
+      "verified_at": "2026-12-02T15:09:46"
+    },
+    "21:0": {
+      "lesson": "首次第18波失败，第4行海豚突破，水路两台清场车已在第12/13波耗尽。先平衡两条水路睡莲，优先第5列作为前排，再铺第1/2列后排输出；保留至少一张冰菇，海豚接近650像素或敌人接近350时冻结；窝瓜留给海豚、冰车、铁桶、橄榄球。",
+      "verified_win": true,
+      "verified_at": "2026-12-02T15:27:27"
+    },
+    "27:0": {
+      "lesson": "第一轮最后一波失败，小鬼从第2行突破。初始固定牌为土豆雷、高坚果、西瓜、磁力菇、咖啡、西瓜。改为土豆雷第8列、高坚果第7列、磁力菇第6列并用咖啡唤醒；后1-4列只放西瓜，食人花只放前6-8列。优先补齐第9列花盆到45盆，降低无效花盆牌的生成权重；第9列保持空位用于整列辣椒，第5列备用窝瓜；南瓜优先保护西瓜。辣椒保留到巨人成群或近身时，确保整列都有空花盆再使用。",
+      "verified_win": false,
+      "attempt_3_changes": [
+        "后排第3列专供辣椒，西瓜用1/2/4列",
+        "紧急时允许有效的部分列先开火，缺花盆且有卡时先补盆再放辣椒",
+        "第9列花盆与南瓜配套种植，避免持续裸盆损耗",
+        "购买坚果包扎术；南瓜可直接补种修复",
+        "保留少量无用花盆牌降低后续抽取权重，但满传送带时主动腾位"
+      ]
+    },
+    "28:0": {
+      "deck": [],
+      "strategy": "通关验证：地刺列4拦车，窝瓜和辣椒解围；陆路列1与水路列1/2共8向日葵，水中列3/4共4香蒲，陆路列2高坚果。最终保留5台割草机。",
+      "actual_run_deck": [
+        1,
+        0,
+        21,
+        20,
+        2,
+        17,
+        16,
+        43,
+        23
+      ],
+      "verified_win": true,
+      "winning_deck": [],
+      "late_battle_mower_count": 5
+    },
+    "29:0": {
+      "verified_win": true,
+      "winning_deck": [],
+      "remaining_mowers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "30:0": {
+      "verified_win": true,
+      "remaining_mowers": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "strategy": "使用原生锤击，按最靠左的仍有头且未濒死僵尸选择目标；坐标取整数；护具分次敲除，随后致命锤击。通关记录已核验。"
+    },
+    "31:0": {
+      "deck": [
+        10,
+        42,
+        35,
+        16,
+        30,
+        23,
+        36,
+        31,
+        2
+      ],
+      "strategy": "修正蒜方向：2/5路列7/8/9三蒜把敌人导向旁路，2/5路列3/4/5/6共8曾哥侧射；水3/4路列4曾哥+列5高坚果拦突袭/海豚；1/6路列5磁力菇+南瓜减甲并阻挡；南瓜仅保护磁力菇、陆路前端曾哥列6和水中曾哥，共6。预计4750阳光，余250。只在安全轮间重建完整曾哥，交战优先蒜和南瓜。参考Last Stand wiki Two-lane Build/Gloom Walk并结合水路失败调整。",
+      "verified_win": true,
+      "winning_deck": [],
+      "remaining_mowers": [],
+      "final_gloom_count": 10,
+      "all_five_stages_completed": true,
+      "notes": "第三次尝试正确蒜分流后，五轮均保留全部10曾哥；蒜低于90生命先铲再补，南瓜低于1/3维修。Cherry仅Jackx<620或敌人x<220；完整曾哥仅轮间重建。前两次实际一次失败、一次主动重开。参考 https://plantsvszombies.wiki.gg/wiki/Last_Stand_%28PvZ%29/Strategies"
+    },
+    "32:0": {
+      "deck": [
+        1,
+        4,
+        10,
+        42,
+        35,
+        36,
+        16,
+        43,
+        3
+      ],
+      "strategy": "首败第26波，5路高坚果头突破。豌豆火力不足且持续补种，0香蒲；改Sun仅2/5路列1..4，蒜2/5路列7..9分流保护经济；外路土豆雷开局，坚果列5廉价维修；曾哥2/5路列6后列5，三卡同一暂停回合完成并唤醒；水路香蒲列1/2，两株香蒲后补第二列曾哥，水路列5坚果挡子弹与高坚果头。",
+      "verified_win": true,
+      "winning_deck": [],
+      "final_cattails": 4,
+      "final_glooms": 4,
+      "final_sunflowers": 8,
+      "notes": "第二次通过，只有开局损失1台；土豆雷和坚果抵御外路初期，保护2/5路经济，逐步建设曾哥与4香蒲；三张蘑菇卡同一暂停回合部署防止睡眠底座喂敌。具体剩余割草机行号以日志状态为准。",
+      "late_battle_mower_count": 5
+    },
+    "33:0": {
+      "strategy": "首败第29波，4路铁桶x-100突破，余割草机1/3/5。过滤无头和濒死目标；以(x-55)/abs(vx)提前估算命中截止点，有割草机路加400更新缓冲，提高无割草机路优先级；炸坚果6游戏秒内优先救急；传送带收金币后不额外推进时间，立即刷新投掷。",
+      "verified_win": true,
+      "winning_deck": [],
+      "remaining_mowers": [],
+      "late_battle_mower_count": 0,
+      "notes": "第二次通关，最后0割草机。另加入无有效目标时保留卡牌，巨型坚果优先高总血量单路；midbattle启用。"
+    },
+    "34:0": {
+      "strategy": "开局失败因先补保护伞和双投手，始终未种出高坚果。经济4株后预留150阳光，花盆+高坚果同一暂停回合部署；高坚果冷却时继续经济/低价火力；下一张优先无割草机路与最近跳跳路；五路高坚果全部就位后才建设保护伞。",
+      "verified_win": true,
+      "winning_deck": [],
+      "remaining_mowers": [
+        1,
+        2,
+        4
+      ],
+      "late_battle_mower_count": 3,
+      "notes": "第二次过关，第四株经济后预留花盆+高坚果150阳光，五路高坚果后才建保护伞。主力为卷心菜与玉米投手，最终实机未见西瓜，初次失败为第9波。"
+    },
+    "35:0": {
+      "strategy": "首败4路跳跳突破，boss余48440/60000。日志同秒重复冰菇/辣椒，4路无空花盆。即时卡待生效时禁止同类重复：pendingIce全局、pendingFire按路；冰冻/黄油>30更新时不补冰救场；跳跳/橄榄球<750与巨人<650提前处理。每路保留3列空格直至4列盆就位，投手限1..3列，盆优先4列。头露且未冻结时先放多余辣椒，再保留至少1辣椒/1冰菇应对球，冻结快结束再补冰延长低头。",
+      "midbattle_review": "第二次战局暂停时Boss33780/60000，3割草机，车辆/RV导致投手缺口。源码CanBeFrozen排除跃起跳跳，且Zomboni/投篮车免冻；补冰排除车辆，对跳跳仅在chill<=30时尝试一次减速。辣椒优先跳跳并为冰球/跳跳留1张；其他威胁仅余2张以上或无割草机x<180才消耗最后辣椒。必要时铲弱玉米腾紧急位；投手不足2株的行可临时种4列恢复火力。",
+      "rv_review": "RV targets native cols1..5 (target col0..2 pluswidth3), stomp affects6+. Prioritize shooter cols1/5, then2/3 and6/7 for diversification, pots4instant reserve; ladder/newspaper fast vx>.6 included urgent.",
+      "attempt4": "Dedicated boss_turn: hold spare pots for native hand management (attempt3 spent100pots); combine pot+shooter/instant atomically, spread1/5/6/2/7/3, prioritize actual DPS per row and melons, replace surplus kernels. Reserve last chili for pogo/fast/near-house or iceball. Freeze only freezable threatened groups or head extension, reserve1ice for fireball. Shovel weak shooter if no emergency base. Pending effect guards retained.",
+      "verified_win": true,
+      "winning_deck": [],
+      "remaining_mowers": [
+        3,
+        4,
+        5
+      ],
+      "winning_attempt": 4,
+      "notes": "Native trophy and profileverified: all20 mini games completed. Dedicated boss_turn held excesspotcards, pairedpot+plant inonepausedturn, actualDPS balancing, melonpriority, nativeIceimmunities, reserve1fire/ice, weakshooter shoveling and diversifiedcolumns. Final latebattle4mowers observed, authoritative successprofile record35.",
+      "replay_review": "RequestedReplayfirst loss28840HP, ladderrow2, only1mowerleft. Added per-laneDPS+health+cluster+chill/freeze travel estimate toavoidlastfire onhealthyfarPogo; catapult/Zomboni prioritized toprotectfirepower; lastIceonlyimminent4secNoMower, pogoIcefallbackslows once; bosshead/ballpoll100game ms. Cacheadvance-pausedsnapshot toremove redundantget_state RPC; bossstatelog10sec foractualfailureevidence.",
+      "requested_replay_verified_win": true,
+      "replay_winning_attempt": 2,
+      "replay_late_mower_count": 3,
+      "replay_notes": "Per-laneDPS/health/chill-aware firebudget and100msheadpoll; advance snapshotcache liveverified160-205hits/15s. Replay nativewin06:30:23androutecleared."
+    },
+    "1:0": {
+      "verified_win": true,
+      "winning_deck": [],
+      "remaining_mowers": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "2:0": {
+      "verified_win": true,
+      "winning_deck": [],
+      "remaining_mowers": [
+        3,
+        4
+      ]
+    },
+    "3:0": {
+      "verified_win": true,
+      "winning_deck": [],
+      "remaining_mowers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "4:0": {
+      "verified_win": true,
+      "winning_deck": [],
+      "remaining_mowers": [
+        1,
+        2,
+        3,
+        5,
+        6
+      ]
+    },
+    "5:0": {
+      "deck": [
+        1,
+        32,
+        34,
+        33,
+        39,
+        44,
+        23,
+        37,
+        2
+      ],
+      "diagnosis": "First attempt failed stage1 wave6. Early umbrellas replaced income before firepower; melon secondary unaffordable, recurring squash drained sun. Only one cabbage remained at stage1. Use cheap kernel secondary, delay umbrellas until coverage or actual bungee/catapult; replace kernels with melons after stable economy.",
+      "verified_win": true,
+      "winning_deck": [],
+      "remaining_mowers": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "6:0": {
+      "verified_win": true,
+      "winning_deck": [],
+      "remaining_mowers": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "7:0": {
+      "strategy": "Current attempt preserved, four mowers at stage0wave11. Early blanket Grave Buster use consumed750 sun and Puff blocked core slots3/4;47 rejected placements on graves. Delay distant grave removal until surplus300 and6economy; include graves in occupied cells; shovel temporary puffs for fume/gloom; reinforce rear2/4 and second Gloom column in later rounds.",
+      "range_review": "Atstage2wave18, Tall col5 holds zombies x410; Gloomcol4 native attackrect right440, zombie hitrect beginsx+36 =>outside. FourTalllost, Glooms156..212HP,4mowers remain. Preserve current attempt; stage3 repick Tall->Pumpkin,Grave->Ice,shieldGlooms, add frontGlooms2/4col5, keep Fumec3 range instead of upgradingbackward. No actual loss yet.",
+      "balloon_review": "Stage3wave14 and19 mower losses: flying balloons phase73 reached x153/116 while sun65/60; ice and pumpkin actions ran before blover and spent its100sun. Reserve100 sun whenever live flying balloons exist, before all discretionary purchases. Stage4 preserved,2mowers3/5,8Glooms inclfront2/4col5,8Pumpkins,8income.",
+      "deck": [
+        9,
+        8,
+        10,
+        42,
+        36,
+        30,
+        27,
+        11,
+        2
+      ],
+      "retry_plan": "Attempt2 actualfailurestage4wave5: normal Coneheads breached row4 despite3othermowers. Not a vehicle at lethal boundary. Spread single Glooms atrow1..5 couldnot supply sustainedDPS vsdensecones, frontGloomcol5heldtraffic outsideadjacentcol4range. Lostrow4 thenrow5 chain. Replacegenericmode7withdedicatedGarlicfunnel: Garlicrows2/4col7/8 diverts AWAY from Gloomrows2/4; Gloomthreecolumns4/5/6 ineach, supportFumesoddrows4;9+Sunshroomsback oddrows1/2/3, rearGlooms2/4col1, Mag2/4col3, Umb2/4col2; Spike9allrows. Dynamicdecks initialPuff/Grave, midMag/Umb, laterSpike/Cherry. No retrywithoutlesson.",
+      "verified_win": true,
+      "winning_deck": [],
+      "remaining_mowers": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "winning_plan": "Attempt3 nativewin10flags with4mowers. Garlic2/4cols7/8 divertsAWAYfromGloomrows2/4cols4/5/6; rearGlooms2/4col1;9matureSunshroomsoddrows1/3/5cols1/2/3;Mag2/4c3,Umb2/4c2,Spike9allrows. EarlytemporaryPuffsallrows untilGarlicestablished; nativeSunreached9990, stable43plantslast3rounds. Dedicatednight_survival_turn verified. Dynamicdeckstages0PuffGrave,1MagUmbGrave,2SpikeMagUmb,3/4SpikeCherryUmb."
+    },
+    "8:0": {
+      "verified_win": true,
+      "winning_deck": [],
+      "remaining_mowers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "9:0": {
+      "verified_win": true,
+      "winning_deck": [],
+      "remaining_mowers": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "winning_plan": "Firstattempt nativewin10flags. Fogfunnel landGloomrows2/5cols4/5/6+rearcol1,waterGloom3/4col4 (Lilybases retained),4Cattails3/4cols1/2,Garlic2/5cols7/8,Pumpkins10,Umb2/5col2,8Sunshroomsouter1/6cols1..4. Icecar12 causedlossesround3; priorityCherry12<750, laterrepickreplaceLily16withSpike21 once4Cats and2waterbasescomplete. Groundspikes4laststage, no restart. Nativevehicleproof lateallcoresintactthenGargattritionbutclear."
+    },
+    "10:0": {
+      "retry_plan": "Roofattempt2 diedstage1wave0,2mowersleft, Bucket4row5x-180. NO Blovercasts inentireattempt, so NOT balloons. BucketheavyinitialRNG, Cab+Kernel lowDPS, earlyUmb2+SolarreplacementthirdKernel drainedSun and2Tallonly. Retry3 initialtwoCabbages perrow for53DPS ratherthan35; Squash17insteadKernel, earlytargetsBucket/Footballx550. DelayUmbuntilstage1/threat, disablerooftopthirdattackerSolarreplace; keep8incomeuntil5Twins upgraded. IntroduceMelonbyreplacingoneCabperrowat600, thenWinter; cheapSqkeptstage1,Cherry2stage2,3instantslate. AtomicinstantcanuseTallpotforJala ifPotcardbusy, preserveTwinunlesscritical. Allotherfinitelevelscomplete.",
+      "deck": [
+        1,
+        32,
+        17,
+        33,
+        39,
+        44,
+        23,
+        37,
+        27
+      ],
+      "verified_win": true,
+      "winning_deck": [],
+      "remaining_mowers": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "winning_plan": "Attempt3 nativewin10flags withall5roofcleaners. InitialtwoCabbages/row+SquashBucket/Football, delayUmbandSolarthirdattackers; preserve8income. Stage1TwinSunflower5col1upgrades andeconomycounts41; replaceoneCabperrowwithMelon/Winter. Late5Winter+5Melon,3reservedinstantsCherry/Jala/Squash, sameRowaimatomicPot+cast/pendingguard; Jalausesempty/tallpotandkillsImpwholeRow. NativeSun9990,5Twins5Talls2Umbretained; allfiniteverifiedmemory==disk."
+    }
+  },
+  "failures": [
+    {
+      "time": "2026-12-02T14:32:20",
+      "mode": 0,
+      "level": 50,
+      "wave": 0,
+      "sun": 50,
+      "remaining_mowers": [
+        1
+      ],
+      "nearest_enemies": [
+        {
+          "type": 18,
+          "row": 4,
+          "x": -180
+        },
+        {
+          "type": 12,
+          "row": 1,
+          "x": 324
+        },
+        {
+          "type": 5,
+          "row": 3,
+          "x": 347
+        },
+        {
+          "type": 12,
+          "row": 1,
+          "x": 523
+        },
+        {
+          "type": 3,
+          "row": 2,
+          "x": 577
+        },
+        {
+          "type": 22,
+          "row": 5,
+          "x": 600
+        }
+      ],
+      "deck": []
+    },
+    {
+      "time": "2026-12-02T14:57:10",
+      "mode": 17,
+      "level": 0,
+      "wave": 18,
+      "sun": 50,
+      "remaining_mowers": [
+        4
+      ],
+      "nearest_enemies": [
+        {
+          "type": 5,
+          "row": 3,
+          "x": -102
+        },
+        {
+          "type": 4,
+          "row": 1,
+          "x": -3
+        },
+        {
+          "type": 2,
+          "row": 2,
+          "x": 105
+        },
+        {
+          "type": 4,
+          "row": 4,
+          "x": 113
+        },
+        {
+          "type": 4,
+          "row": 1,
+          "x": 328
+        },
+        {
+          "type": 0,
+          "row": 1,
+          "x": 348
+        },
+        {
+          "type": 0,
+          "row": 1,
+          "x": 348
+        },
+        {
+          "type": 0,
+          "row": 4,
+          "x": 377
+        }
+      ],
+      "deck": []
+    },
+    {
+      "time": "2026-12-02T15:04:53",
+      "mode": 18,
+      "level": 0,
+      "wave": 7,
+      "sun": 0,
+      "remaining_mowers": [],
+      "nearest_enemies": [
+        {
+          "type": 2,
+          "row": 5,
+          "x": -101
+        },
+        {
+          "type": 0,
+          "row": 5,
+          "x": 502
+        },
+        {
+          "type": 0,
+          "row": 1,
+          "x": 532
+        }
+      ],
+      "deck": [
+        0,
+        1,
+        1
+      ]
+    },
+    {
+      "time": "2026-12-02T15:20:55",
+      "mode": 21,
+      "level": 0,
+      "wave": 18,
+      "sun": 50,
+      "remaining_mowers": [
+        1,
+        2,
+        5,
+        6
+      ],
+      "nearest_enemies": [
+        {
+          "type": 14,
+          "row": 4,
+          "x": -181
+        },
+        {
+          "type": 4,
+          "row": 5,
+          "x": 162
+        },
+        {
+          "type": 0,
+          "row": 5,
+          "x": 437
+        },
+        {
+          "type": 4,
+          "row": 1,
+          "x": 460
+        },
+        {
+          "type": 15,
+          "row": 1,
+          "x": 592
+        },
+        {
+          "type": 12,
+          "row": 6,
+          "x": 642
+        },
+        {
+          "type": 2,
+          "row": 3,
+          "x": 694
+        }
+      ],
+      "deck": []
+    },
+    {
+      "time": "2026-12-02T15:51:27",
+      "mode": 27,
+      "level": 0,
+      "wave": 30,
+      "sun": 50,
+      "remaining_mowers": [],
+      "nearest_enemies": [
+        {
+          "type": 24,
+          "row": 2,
+          "x": -180
+        },
+        {
+          "type": 24,
+          "row": 2,
+          "x": -47
+        },
+        {
+          "type": 24,
+          "row": 2,
+          "x": -46
+        },
+        {
+          "type": 24,
+          "row": 2,
+          "x": 50
+        },
+        {
+          "type": 23,
+          "row": 2,
+          "x": 248
+        },
+        {
+          "type": 23,
+          "row": 2,
+          "x": 287
+        },
+        {
+          "type": 23,
+          "row": 2,
+          "x": 340
+        },
+        {
+          "type": 23,
+          "row": 2,
+          "x": 368
+        }
+      ],
+      "deck": []
+    },
+    {
+      "time": "2026-12-02T16:02:13",
+      "mode": 27,
+      "level": 0,
+      "wave": 29,
+      "sun": 50,
+      "remaining_mowers": [],
+      "nearest_enemies": [
+        {
+          "type": 7,
+          "row": 5,
+          "x": -194
+        },
+        {
+          "type": 0,
+          "row": 5,
+          "x": 284
+        },
+        {
+          "type": 2,
+          "row": 4,
+          "x": 363
+        },
+        {
+          "type": 2,
+          "row": 2,
+          "x": 376
+        },
+        {
+          "type": 2,
+          "row": 2,
+          "x": 405
+        },
+        {
+          "type": 0,
+          "row": 4,
+          "x": 448
+        }
+      ],
+      "deck": []
+    },
+    {
+      "time": "2026-12-03T04:13:39",
+      "mode": 28,
+      "level": 0,
+      "wave": 9,
+      "sun": 0,
+      "remaining_mowers": [
+        3,
+        4
+      ],
+      "nearest_enemies": [
+        {
+          "type": 13,
+          "row": 2,
+          "x": -180
+        }
+      ],
+      "deck": [
+        1,
+        0,
+        5,
+        23,
+        2,
+        16,
+        43,
+        17,
+        27
+      ]
+    },
+    {
+      "time": "2026-12-03T04:19:15",
+      "mode": 28,
+      "level": 0,
+      "wave": 12,
+      "sun": 25,
+      "remaining_mowers": [
+        3,
+        4,
+        5
+      ],
+      "nearest_enemies": [
+        {
+          "type": 13,
+          "row": 1,
+          "x": -180
+        },
+        {
+          "type": 13,
+          "row": 1,
+          "x": -83
+        },
+        {
+          "type": 0,
+          "row": 5,
+          "x": 70
+        },
+        {
+          "type": 0,
+          "row": 3,
+          "x": 135
+        },
+        {
+          "type": 0,
+          "row": 1,
+          "x": 179
+        },
+        {
+          "type": 13,
+          "row": 1,
+          "x": 427
+        },
+        {
+          "type": 13,
+          "row": 1,
+          "x": 477
+        },
+        {
+          "type": 13,
+          "row": 1,
+          "x": 527
+        }
+      ],
+      "deck": [
+        1,
+        0,
+        21,
+        20,
+        2,
+        17,
+        16,
+        43,
+        23
+      ]
+    },
+    {
+      "time": "2026-12-03T04:42:14",
+      "mode": 31,
+      "level": 0,
+      "wave": 10,
+      "sun": 0,
+      "remaining_mowers": [],
+      "nearest_enemies": [
+        {
+          "type": 4,
+          "row": 4,
+          "x": -100
+        }
+      ],
+      "deck": [
+        10,
+        42,
+        35,
+        16,
+        30,
+        23,
+        36,
+        21,
+        2
+      ],
+      "stage": 1,
+      "diagnosis": "Pool ambush bucket escaped front-loaded gloom coverage; ladders bypassed front shells; avoid tallnut repair drain."
+    },
+    {
+      "time": "2026-12-03T05:01:48",
+      "mode": 32,
+      "level": 0,
+      "wave": 26,
+      "stage": 0,
+      "sun": 25,
+      "remaining_mowers": [
+        2
+      ],
+      "nearest_enemies": [
+        {
+          "type": 31,
+          "row": 5,
+          "x": -180
+        },
+        {
+          "type": 26,
+          "row": 5,
+          "x": 77
+        },
+        {
+          "type": 27,
+          "row": 1,
+          "x": 340
+        },
+        {
+          "type": 27,
+          "row": 2,
+          "x": 411
+        },
+        {
+          "type": 30,
+          "row": 2,
+          "x": 738
+        },
+        {
+          "type": 30,
+          "row": 5,
+          "x": 747
+        },
+        {
+          "type": 26,
+          "row": 4,
+          "x": 748
+        },
+        {
+          "type": 26,
+          "row": 1,
+          "x": 770
+        }
+      ],
+      "deck": [
+        1,
+        0,
+        5,
+        23,
+        2,
+        16,
+        43,
+        17,
+        27
+      ],
+      "diagnosis": "Tall-nut head 31 broke row5 at wave26; no cattails built, sun spent continually replacing weak pea defenses; fire heads destroyed lane economy."
+    },
+    {
+      "time": "2026-12-03T05:11:58",
+      "mode": 33,
+      "level": 0,
+      "wave": 29,
+      "stage": 0,
+      "sun": 50,
+      "remaining_mowers": [
+        1,
+        3,
+        5
+      ],
+      "nearest_enemies": [
+        {
+          "type": 4,
+          "row": 4,
+          "x": -100
+        },
+        {
+          "type": 3,
+          "row": 5,
+          "x": 273
+        },
+        {
+          "type": 4,
+          "row": 2,
+          "x": 320
+        },
+        {
+          "type": 9,
+          "row": 3,
+          "x": 348
+        },
+        {
+          "type": 9,
+          "row": 2,
+          "x": 410
+        },
+        {
+          "type": 5,
+          "row": 2,
+          "x": 432
+        },
+        {
+          "type": 6,
+          "row": 4,
+          "x": 436
+        },
+        {
+          "type": 6,
+          "row": 2,
+          "x": 439
+        }
+      ],
+      "deck": [],
+      "diagnosis": "Row4 bucket escaped at wave29; headless targets were included and emergency deadline used house entry rather than hit margin; no mower risk weighting."
+    },
+    {
+      "time": "2026-12-03T05:20:01",
+      "mode": 34,
+      "level": 0,
+      "wave": 9,
+      "stage": 0,
+      "sun": 50,
+      "remaining_mowers": [],
+      "nearest_enemies": [
+        {
+          "type": 18,
+          "row": 1,
+          "x": -180
+        }
+      ],
+      "deck": [
+        1,
+        32,
+        34,
+        33,
+        23,
+        2,
+        37,
+        17,
+        39
+      ]
+    },
+    {
+      "time": "2026-12-03T05:26:56",
+      "mode": 35,
+      "level": 0,
+      "wave": 0,
+      "stage": 0,
+      "sun": 50,
+      "remaining_mowers": [
+        1
+      ],
+      "nearest_enemies": [
+        {
+          "type": 18,
+          "row": 4,
+          "x": -180
+        },
+        {
+          "type": 4,
+          "row": 1,
+          "x": 499
+        },
+        {
+          "type": 4,
+          "row": 4,
+          "x": 546
+        }
+      ],
+      "deck": [],
+      "diagnosis": "Pogo row4 escaped; boss48440HP. Multiple instants placed within same second while earlier effects pending; row4 had no free pot and shooters could preempt emergency tile."
+    },
+    {
+      "time": "2026-12-03T05:39:51",
+      "mode": 35,
+      "level": 0,
+      "wave": 0,
+      "stage": 0,
+      "sun": 50,
+      "remaining_mowers": [],
+      "nearest_enemies": [
+        {
+          "type": 21,
+          "row": 5,
+          "x": -180
+        },
+        {
+          "type": 23,
+          "row": 5,
+          "x": 198
+        },
+        {
+          "type": 22,
+          "row": 4,
+          "x": 600
+        },
+        {
+          "type": 22,
+          "row": 4,
+          "x": 600
+        }
+      ],
+      "deck": [],
+      "diagnosis": "Second boss loss20520HP, ladder21 broke row5 with no shooters left there afterRV; widened shooter restoration cols1/5/2/3/6/7 to diversify RV/stomp risks; future fast enemies vx>.6 treated urgent at750."
+    },
+    {
+      "time": "2026-12-03T05:46:14",
+      "mode": 35,
+      "level": 0,
+      "wave": 0,
+      "stage": 0,
+      "sun": 50,
+      "remaining_mowers": [],
+      "nearest_enemies": [
+        {
+          "type": 18,
+          "row": 1,
+          "x": -180
+        },
+        {
+          "type": 21,
+          "row": 1,
+          "x": 251
+        },
+        {
+          "type": 2,
+          "row": 1,
+          "x": 310
+        },
+        {
+          "type": 4,
+          "row": 4,
+          "x": 331
+        },
+        {
+          "type": 2,
+          "row": 5,
+          "x": 416
+        },
+        {
+          "type": 12,
+          "row": 4,
+          "x": 432
+        },
+        {
+          "type": 2,
+          "row": 4,
+          "x": 477
+        },
+        {
+          "type": 12,
+          "row": 5,
+          "x": 516
+        }
+      ],
+      "deck": [],
+      "diagnosis": "Third loss22860HP, pogo row1. 100pot cards spent, compared29ice33fire54shooters. Pot-only loops dominated; switch to purpose-driven paired pot planting and retain spare pot cards."
+    },
+    {
+      "time": "2026-12-03T06:15:29",
+      "mode": 35,
+      "level": 0,
+      "wave": 0,
+      "stage": 0,
+      "sun": 50,
+      "remaining_mowers": [
+        5
+      ],
+      "nearest_enemies": [
+        {
+          "type": 21,
+          "row": 2,
+          "x": -180
+        },
+        {
+          "type": 4,
+          "row": 2,
+          "x": 34
+        },
+        {
+          "type": 23,
+          "row": 2,
+          "x": 100
+        },
+        {
+          "type": 22,
+          "row": 1,
+          "x": 553
+        }
+      ],
+      "deck": [],
+      "diagnosis": "Requestedbossreplay attempt1: ladder21row2, boss28840HP, fewshootersremaininginrow; lastfirebudget didnotconsider existingDPS; pre-spit observation interval couldbe750ms."
+    },
+    {
+      "time": "2026-12-03T07:03:38",
+      "mode": 5,
+      "level": 0,
+      "wave": 6,
+      "stage": 1,
+      "sun": 0,
+      "remaining_mowers": [],
+      "nearest_enemies": [
+        {
+          "type": 2,
+          "row": 5,
+          "x": -180
+        },
+        {
+          "type": 0,
+          "row": 5,
+          "x": -26
+        },
+        {
+          "type": 2,
+          "row": 3,
+          "x": 197
+        },
+        {
+          "type": 2,
+          "row": 5,
+          "x": 425
+        },
+        {
+          "type": 2,
+          "row": 3,
+          "x": 431
+        },
+        {
+          "type": 0,
+          "row": 1,
+          "x": 460
+        },
+        {
+          "type": 0,
+          "row": 1,
+          "x": 528
+        }
+      ],
+      "deck": [
+        1,
+        32,
+        33,
+        39,
+        44,
+        23,
+        37,
+        2,
+        17
+      ],
+      "diagnosis": "First attempt failed stage1 wave6. Early umbrellas replaced income before firepower; melon secondary unaffordable, recurring squash drained sun. Only one cabbage remained at stage1. Use cheap kernel secondary, delay umbrellas until coverage or actual bungee/catapult; replace kernels with melons after stable economy."
+    },
+    {
+      "time": "2026-12-03T07:50:11",
+      "mode": 7,
+      "level": 0,
+      "wave": 13,
+      "stage": 4,
+      "sun": 50,
+      "remaining_mowers": [
+        3,
+        5
+      ],
+      "nearest_enemies": [
+        {
+          "type": 22,
+          "row": 2,
+          "x": -175
+        },
+        {
+          "type": 22,
+          "row": 1,
+          "x": 41
+        },
+        {
+          "type": 2,
+          "row": 2,
+          "x": 137
+        },
+        {
+          "type": 2,
+          "row": 1,
+          "x": 163
+        },
+        {
+          "type": 2,
+          "row": 2,
+          "x": 220
+        },
+        {
+          "type": 22,
+          "row": 1,
+          "x": 357
+        },
+        {
+          "type": 2,
+          "row": 1,
+          "x": 395
+        },
+        {
+          "type": 2,
+          "row": 1,
+          "x": 404
+        }
+      ],
+      "deck": [
+        9,
+        8,
+        10,
+        42,
+        30,
+        2,
+        27,
+        31,
+        14
+      ],
+      "diagnosis": "Attempt1 failed stage4wave13, record9 flags. Catapult22 x-175row2 andx41row1 caused loss. No umbrellas/spikes; baskets destroyed back income (7->3), short-range Glooms could not hit parkedcatapults. Retry: stage0Puff/Fume/Gloom/Pump, noTall rangegap; stage1 swapPuff->Umbrella2/4col2, magnets2/4col3; stage2 temporarilyMag->GraveBuster (existingmagnetsretained) to clear spike lanes; lateMagrestore. Spike9/8/7/6 and priorityCherry targetvehicles<750. Alwaysreserve100 forballoons; income<6 priorityrebuild."
+    },
+    {
+      "time": "2026-12-03T08:13:01",
+      "mode": 7,
+      "level": 0,
+      "wave": 5,
+      "stage": 4,
+      "sun": 60,
+      "remaining_mowers": [
+        1,
+        2,
+        3
+      ],
+      "nearest_enemies": [
+        {
+          "type": 2,
+          "row": 4,
+          "x": -100
+        },
+        {
+          "type": 2,
+          "row": 4,
+          "x": -70
+        },
+        {
+          "type": 2,
+          "row": 4,
+          "x": -53
+        },
+        {
+          "type": 2,
+          "row": 4,
+          "x": 205
+        },
+        {
+          "type": 2,
+          "row": 5,
+          "x": 248
+        },
+        {
+          "type": 2,
+          "row": 4,
+          "x": 253
+        },
+        {
+          "type": 0,
+          "row": 4,
+          "x": 261
+        },
+        {
+          "type": 2,
+          "row": 5,
+          "x": 267
+        }
+      ],
+      "deck": [
+        9,
+        10,
+        42,
+        30,
+        2,
+        27,
+        31,
+        21,
+        37
+      ],
+      "diagnosis": "Attempt2 actualfailurestage4wave5: normal Coneheads breached row4 despite3othermowers. Not a vehicle at lethal boundary. Spread single Glooms atrow1..5 couldnot supply sustainedDPS vsdensecones, frontGloomcol5heldtraffic outsideadjacentcol4range. Lostrow4 thenrow5 chain. Replacegenericmode7withdedicatedGarlicfunnel: Garlicrows2/4col7/8 diverts AWAY from Gloomrows2/4; Gloomthreecolumns4/5/6 ineach, supportFumesoddrows4;9+Sunshroomsback oddrows1/2/3, rearGlooms2/4col1, Mag2/4col3, Umb2/4col2; Spike9allrows. Dynamicdecks initialPuff/Grave, midMag/Umb, laterSpike/Cherry. No retrywithoutlesson."
+    },
+    {
+      "time": "2026-12-03T09:08:07",
+      "mode": 10,
+      "level": 0,
+      "wave": 1,
+      "stage": 4,
+      "sun": 25,
+      "remaining_mowers": [
+        1,
+        2,
+        3,
+        5
+      ],
+      "nearest_enemies": [
+        {
+          "type": 2,
+          "row": 4,
+          "x": -180
+        },
+        {
+          "type": 2,
+          "row": 5,
+          "x": 339
+        },
+        {
+          "type": 23,
+          "row": 3,
+          "x": 375
+        },
+        {
+          "type": 23,
+          "row": 2,
+          "x": 400
+        },
+        {
+          "type": 4,
+          "row": 4,
+          "x": 774
+        },
+        {
+          "type": 4,
+          "row": 2,
+          "x": 775
+        },
+        {
+          "type": 4,
+          "row": 1,
+          "x": 778
+        },
+        {
+          "type": 0,
+          "row": 5,
+          "x": 783
+        }
+      ],
+      "deck": [
+        1,
+        32,
+        2,
+        33,
+        39,
+        44,
+        23,
+        37,
+        27
+      ],
+      "diagnosis": "RoofHard10 attempt1 failedstage4wave1(record8flags), headedCone row4x-180 afterthatmowerused. Stage3multiGargsrow4x461/530/603 androw5x665, thenImp24row4x120 wreckedrear; Sun0, reconstructiondrain. GenericCherryselecteddiagonalemptycell andspentoncrowds; onlyoneinstant. RetrybuyTwinSunflower5000 (60170->55170), upgrade5protectedSolarcol1 atstage1, preserveTwinin economycounts; stage2Cherry, stage3replaceWinter/TwincardswithJala/Squash(existingplantsretained), retainMelon39forrebuild. Dedicatedreservedinstants use same-row nearestcenter andatomicPot+cast, pendingexplosionguard, prioritizeGargclusters/Imp. Disablegenericinstantwaste; preserveBloverpriority. LateproactiveTallwhen5economy."
+    },
+    {
+      "time": "2026-12-03T09:21:50",
+      "mode": 10,
+      "level": 0,
+      "wave": 0,
+      "stage": 1,
+      "sun": 25,
+      "remaining_mowers": [
+        1,
+        2
+      ],
+      "nearest_enemies": [
+        {
+          "type": 4,
+          "row": 5,
+          "x": -180
+        },
+        {
+          "type": 2,
+          "row": 4,
+          "x": -78
+        },
+        {
+          "type": 2,
+          "row": 5,
+          "x": -27
+        },
+        {
+          "type": 0,
+          "row": 5,
+          "x": -24
+        },
+        {
+          "type": 0,
+          "row": 5,
+          "x": -2
+        },
+        {
+          "type": 0,
+          "row": 5,
+          "x": 25
+        },
+        {
+          "type": 0,
+          "row": 2,
+          "x": 70
+        },
+        {
+          "type": 2,
+          "row": 2,
+          "x": 70
+        }
+      ],
+      "deck": [
+        1,
+        41,
+        34,
+        33,
+        39,
+        44,
+        23,
+        37,
+        27
+      ],
+      "diagnosis": "Roofattempt2 diedstage1wave0,2mowersleft, Bucket4row5x-180. NO Blovercasts inentireattempt, so NOT balloons. BucketheavyinitialRNG, Cab+Kernel lowDPS, earlyUmb2+SolarreplacementthirdKernel drainedSun and2Tallonly. Retry3 initialtwoCabbages perrow for53DPS ratherthan35; Squash17insteadKernel, earlytargetsBucket/Footballx550. DelayUmbuntilstage1/threat, disablerooftopthirdattackerSolarreplace; keep8incomeuntil5Twins upgraded. IntroduceMelonbyreplacingoneCabperrowat600, thenWinter; cheapSqkeptstage1,Cherry2stage2,3instantslate. AtomicinstantcanuseTallpotforJala ifPotcardbusy, preserveTwinunlesscritical. Allotherfinitelevelscomplete."
+    }
+  ],
+  "abandoned_attempts": [
+    {
+      "mode": 31,
+      "stage": 2,
+      "reason": "Core firepower attrition from reversed garlic routing, front mushroom rebuilding drain; voluntarily returned to menu before third stage."
+    }
+  ]
+}

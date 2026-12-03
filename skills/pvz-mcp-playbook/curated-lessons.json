@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "authority": "Final plans in references; raw evidence retained separately",
+  "prerequisites": {
+    "seed_slots": 9,
+    "upgrades": [
+      "Gloom",
+      "Cattail",
+      "Winter",
+      "Twin",
+      "First Aid"
+    ],
+    "speed_default": 1,
+    "historical_speed": 3
+  },
+  "mode_lessons": {
+    "7": {
+      "reference": "references/survival.md",
+      "winning_attempt": 3,
+      "final_mowers": 4,
+      "changes": [
+        "dense core Gloom",
+        "Umbrella rear protection",
+        "Spike",
+        "avoid premature grave spending"
+      ],
+      "garlic_rows": [
+        2,
+        4
+      ]
+    },
+    "9": {
+      "reference": "references/survival.md",
+      "winning_attempt": 1,
+      "in_run_adjustment": "Spike land lanes + prioritized Cherry against Zomboni",
+      "final_mowers": 5,
+      "garlic_rows": [
+        2,
+        5
+      ]
+    },
+    "10": {
+      "reference": "references/survival.md",
+      "winning_attempt": 3,
+      "final_mowers": 5,
+      "changes": [
+        "early double Cabbage",
+        "Twin economy",
+        "atomic pot + reserved instant",
+        "pending explosion guard"
+      ],
+      "limit": "one successful final run; not all Gargantuar RNG combinations stress-tested"
+    },
+    "27": {
+      "reference": "references/minigames.md",
+      "final_native_completed": true,
+      "supersedes": "raw historical verified_win=false / old c9 fire reserve",
+      "winning_plan": "Melon c1/2/4; fire reserve c3; Tall c7; Magnet+Coffee c6"
+    },
+    "31": {
+      "reference": "references/minigames.md",
+      "needs_agent_ui_continue": true
+    },
+    "35": {
+      "reference": "references/minigames.md",
+      "native_record": 2,
+      "critical": "100 game-ms during head/balls; fireball→Ice; iceball→same-row Jalapeno"
+    },
+    "70": {
+      "reference": "references/adventure-puzzles.md",
+      "best_record": 3,
+      "solved": false
+    }
+  },
+  "provenance_limits": [
+    "Adventure first 20 advanced with old instant-complete script",
+    "Imported completed profile is not a fresh agent win",
+    "9-slot purchased-upgrade strategies not validated for all fresh-save states"
+  ]
+}

@@ -16,3 +16,30 @@ controller.lock
 *.exe
 *.dll
 *.pdb
+
+# Per-machine configuration and live play output
+/config.local.json
+/mcp-config.json
+/state/*
+!/state/.gitkeep
+/play-progress.jsonl
+/play-errors.log
+/session-checkpoint.json
+**/bridge-session-*.json
+.venv/
+
+# Game binaries, assets, saves and delivery archives stay out of Git
+**/PlantsVsZombies-GOTY/
+**/pvz-game-runtime/
+**/userdata/
+**/profiles/
+*.pak
+*.dat
+*.7z
+*.rar
+*.tar
+*.gz
+*.msi
+/releases/
+.DS_Store
+Thumbs.db

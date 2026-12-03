@@ -1,0 +1,6 @@
+interface:
+  display_name: "PvZ MCP 实战复盘"
+  short_description: "继承植物大战僵尸多轮实战策略、失败复盘与原生控制经验"
+  default_prompt: "使用 $pvz-mcp-playbook 接手配套游戏与控制工具，先核对状态，再按当前模式采用最终验证方案；失败后复盘并改进。"
+policy:
+  allow_implicit_invocation: true

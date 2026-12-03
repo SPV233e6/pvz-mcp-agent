@@ -1,0 +1,43 @@
+{
+  "completed_at": "2026-12-03T09:41:04",
+  "adventure_playthroughs": 1,
+  "mini_games": {
+    "completed": 20,
+    "total": 20
+  },
+  "finite_puzzles": {
+    "completed": 18,
+    "total": 18
+  },
+  "finite_survival": {
+    "completed": 10,
+    "total": 10,
+    "normal_flags": [
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "hard_flags": [
+      10,
+      10,
+      10,
+      10,
+      10
+    ]
+  },
+  "requested_boss_replay_completed": true,
+  "boss_total_wins": 2,
+  "final_roof_mowers": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "disk_save_matches_game_memory": true,
+  "controller_exited_successfully": true,
+  "game_left_at_main_menu": true,
+  "mcp_speed_setting": 3
+}

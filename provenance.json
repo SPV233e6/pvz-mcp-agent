@@ -1,0 +1,16 @@
+{
+  "upstream": "https://github.com/ZhangAo1999/pvz-mcp",
+  "commit": "d0029b16d8adddad49d1a93ffe3f93737a297132",
+  "upstream_license": "GPL-3.0-only",
+  "session_controller_sha256": "64a954ed10bb9b6c0240b6f13efe456cb75b6f918acda89bd8be196910c70bc9",
+  "session_app_sha256": {
+    "app/mcp-server.mjs": "98e35493c74a53b9653041a79be40b85a2d257101de88c6b3e28a3f26c10df97",
+    "app/state.py": "f3decdf090dc2349cffbbc9f2534add756eb6e5083407fa3580c1c11f18fd652",
+    "app/legacy_native.py": "8edcdc4432f38a72fc170d8897652ff3e81e15e0cf026e5a91bc714e04575e81"
+  },
+  "game_sha256": "c04c524c6a3720bce00b7f2900c61d5810534dabf9926641c12921f53ac29f8d",
+  "changes": "Portable paths and bundled runtimes; explicit mode/speed options; graceful pause sentinel and one-driver lock. Final strategy functions retained.",
+  "offline_package_controller_sha256": "302831bc5452886910be8a2c4bd3dd5424d6dcdc53556110e4f3c82814b599e9",
+  "source_fork": "https://github.com/SPV233e6/pvz-mcp-agent",
+  "source_changes": "Root app layout; installed Node/Python fallback; npm lockfile; source-only docs and skill. No game/profile/runtime/log archives in Git."
+}
